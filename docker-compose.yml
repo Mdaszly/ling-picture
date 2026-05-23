@@ -1,0 +1,15 @@
+# 与 ling-picture-backend/ 下执行共用同一 Compose 项目，避免重复创建容器
+name: ling-picture-backend
+
+# Monorepo 根目录入口：复用后端 Docker 配置
+#
+# MySQL + Redis（IDEA 跑 Spring Boot）:
+#   docker compose up -d
+#
+# 含后端容器:
+#   docker compose --profile app up -d --build
+#
+# 环境变量与 .env 请放在 ling-picture-backend/（或在此目录放同名 .env）
+
+include:
+  - path: ./ling-picture-backend/docker-compose.yml

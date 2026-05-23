@@ -1,0 +1,91 @@
+server:
+  port: 8123
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ling-picture-backend
+  # 数据库配置（敏感项建议写在 application-local.yml，见 .gitignore）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/${DB_NAME:ling_picture}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=utf-8
+    username: ${DB_USERNAME:ling}
+    password: ${DB_PASSWORD:ling123456}
+  # 分库分表配置（已关闭，保留供学习参考）#
+  # 关闭原因：图片库单表百万级数据时，合理索引+缓存即可满足性能需求
+  # 分表后跨空间查询需 UNION 多表，反而降低性能
+#  shardingsphere:
+#    datasource:
+#      names: ling_picture
+#      ling_picture:
+#        type: com.zaxxer.hikari.HikariDataSource
+#        driver-class-name: com.mysql.cj.jdbc.Driver
+#        url: jdbc:mysql://localhost:3306/ling_picture
+#        username: root
+#        password: 123456
+#    rules:
+#      sharding:
+#        tables:
+#          picture:
+#            actual-data-nodes: ling_picture.picture
+#            table-strategy:
+#              standard:
+#                sharding-column: spaceId
+#                sharding-algorithm-name: picture_sharding_algorithm
+#        sharding-algorithms:
+#          picture_sharding_algorithm:
+#            type: CLASS_BASED
+#            props:
+#              strategy: standard
+#              algorithmClassName: com.ling.lingpicturebackend.manager.sharding.PictureShardingAlgorithm
+#    props:
+#      sql-show: true
+  servlet:
+    # 开放更大文件上传配置
+    multipart:
+      max-file-size: 10MB
+  data:
+    redis:
+      database: 0
+      host: localhost
+      port: 6379
+      timeout: 5000
+
+# 缓存配置
+cache:
+  enabled: false  # 缓存总开关（false=关闭缓存直接查数据库，true=启用多级缓存）
+# MyBatis 配置
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.ling.lingpicturebackend.model.domain
+mybatis-plus:
+  global-config:
+      enable-sql-runner: true
+  db-config:
+    logic-delete-field: isDelete
+    logic-delete-value: 1 # 逻辑删除的默认值
+    logic-not-delete-value: 0 # 逻辑未删除的默认值
+  configuration:
+    map-underscore-to-camel-case: false
+# SpringDoc 配置（原生 Swagger）
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+
+logging:
+  level:
+    com.ling.lingpicturebackend: info  # 把项目包日志级别设为 INFO
+
+
+## knife4j的增强配置，不需要增强可以不配
+#knife4j:
+#  enable: true
+#  setting:
+#    language: zh_cn
+
+

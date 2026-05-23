@@ -1,0 +1,13 @@
+target/
+.git/
+.idea/
+*.iml
+.codegraph/
+.cursor/
+.trae/
+.env
+**/application-local.yml
+*极限省钱*.md
+分布式缓存接口文档.md
+批量抓取上传图片接口文档.md
+扩展功能接口文档.md

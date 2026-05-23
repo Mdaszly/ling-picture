@@ -1,0 +1,84 @@
+# 本地 / GitHub 协作者一键启动依赖（不依赖小皮 phpStudy）
+#
+# MySQL + Redis（IDEA 里跑 Spring Boot）:
+#   docker compose up -d
+#
+# IDEA: spring.profiles.active=local + application-local.yml（连 localhost:3307 / 6379）
+#
+# 完整启动（含后端容器）:
+#   docker compose --profile app up -d --build
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ling-picture-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      MYSQL_DATABASE: ${DB_NAME:-ling_picture}
+      MYSQL_USER: ${DB_USERNAME:-ling}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-ling123456}
+      TZ: Asia/Shanghai
+    ports:
+      - "${MYSQL_HOST_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./sql/docker:/docker-entrypoint-initdb.d:ro
+    command: >
+      --character-set-server=utf8mb4
+      --collation-server=utf8mb4_unicode_ci
+      --default-time-zone=+08:00
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+
+  redis:
+    image: redis:7-alpine
+    container_name: ling-picture-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ling-picture-backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME:-ling_picture}
+      DB_USERNAME: ${DB_USERNAME:-ling}
+      DB_PASSWORD: ${DB_PASSWORD:-ling123456}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      # 腾讯云 COS（上传功能必填，见 .env.example）
+      COS_SECRET_ID: ${COS_SECRET_ID:-}
+      COS_SECRET_KEY: ${COS_SECRET_KEY:-}
+      COS_REGION: ${COS_REGION:-ap-guangzhou}
+      COS_BUCKET: ${COS_BUCKET:-}
+      COS_HOST: ${COS_HOST:-}
+    ports:
+      - "${APP_HOST_PORT:-8123}:8123"
+
+volumes:
+  mysql_data:
+  redis_data:

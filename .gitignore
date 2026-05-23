@@ -1,0 +1,43 @@
+# IDE
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+!.vscode/extensions.json
+
+# AI / local tooling
+.cursor/
+.codegraph/
+.trae/
+*极限省钱*.md
+分布式缓存接口文档.md
+批量抓取上传图片接口文档.md
+扩展功能接口文档.md
+
+# Secrets & local config
+.env
+**/application-local.yml
+
+# Frontend
+node_modules/
+dist/
+dist-ssr/
+coverage/
+*.tsbuildinfo
+*.local
+
+# Backend
+target/
+HELP.md
+.mvn/wrapper/maven-wrapper.jar
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
