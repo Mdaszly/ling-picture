@@ -30,12 +30,12 @@ docker compose up -d
 docker exec -i ling-picture-mysql mysql -uling -pling123456 ling_picture < sql/docker/01-schema.sql
 ```
 
-## IDEA 数据源
+## 本地连接参数
 
 | 项 | 值 |
 |----|-----|
 | Host | `localhost` |
-| Port | **3307**（不是 3306） |
-| Database | **ling_picture**（不是 yu_picture） |
+| Port | `3307` |
+| Database | `ling_picture` |
 | User | `ling` |
 | Password | `ling123456` |

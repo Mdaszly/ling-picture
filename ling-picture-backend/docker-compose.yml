@@ -1,4 +1,4 @@
-# 本地 / GitHub 协作者一键启动依赖（不依赖小皮 phpStudy）
+# 本地 / 协作者一键启动 MySQL + Redis
 #
 # MySQL + Redis（IDEA 里跑 Spring Boot）:
 #   docker compose up -d

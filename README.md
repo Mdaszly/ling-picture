@@ -11,23 +11,30 @@ ling-picture/
 └── README.md
 ```
 
-## 本地开发
+## 快速开始
 
-### Docker（MySQL + Redis）
+### 1. 启动 MySQL + Redis（Docker）
 
-在 **项目根目录** 或 `ling-picture-backend/` 下均可：
+在项目根目录或 `ling-picture-backend/` 下执行：
 
-```powershell
-cd D:\IDEA\ling-picture
+```bash
+# Windows
 copy ling-picture-backend\.env.example ling-picture-backend\.env
+
+# Linux / macOS
+cp ling-picture-backend/.env.example ling-picture-backend/.env
+
 docker compose up -d
 ```
 
-- MySQL：`localhost:3307`，库 `ling_picture`
+- MySQL：`localhost:3307`，库名 `ling_picture`
 - Redis：`localhost:6379`
 
-1. 后端详情：见 [ling-picture-backend/README.md](ling-picture-backend/README.md)
-2. 前端：
+### 2. 启动后端
+
+详见 [ling-picture-backend/README.md](ling-picture-backend/README.md)。
+
+### 3. 启动前端
 
 ```bash
 cd ling-picture-frontend
@@ -35,11 +42,12 @@ npm install
 npm run dev
 ```
 
-## 旧路径清理
+前端开发服务器默认 `http://localhost:5173`，API 通过 Vite 代理转发至 `http://localhost:8123`。
 
-复制完成后，请 **关闭 Cursor/IDEA**，再手动删除（确认新目录正常后）：
+## 技术栈概览
 
-- `D:\IDEA\yu-picture-backend`
-- `D:\IDEA\VUE1\yu-picture-fronted`
-
-并在 IDE 中 **重新打开** `D:\IDEA\ling-picture`。
+| 层级 | 技术 |
+|------|------|
+| 前端 | Vue 3 · Vite · Ant Design Vue · Pinia · ECharts |
+| 后端 | Spring Boot 3 · MyBatis-Plus · Redis · Sa-Token · WebSocket |
+| 存储 | MySQL 8 · 腾讯云 COS |
