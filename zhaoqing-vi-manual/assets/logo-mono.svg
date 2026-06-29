@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="500" height="200">
+  <!-- Ñ}H Logo -->
+  <g transform="translate(30, 30)">
+    <ellipse cx="70" cy="70" rx="60" ry="44" fill="none" stroke="#000000" stroke-width="2.5"/>
+    <path d="M32 95 L44 52 L56 72 L68 38 L80 58 L92 42 L104 62 L108 95 Z" fill="#000000"/>
+    <path d="M22 108 Q42 100 62 108 T102 108" fill="none" stroke="#000000" stroke-width="2"/>
+    <path d="M18 118 Q38 110 58 118 T98 118" fill="none" stroke="#000000" stroke-width="1.2"/>
+    <text x="145" y="62" font-family="'Noto Sans SC', sans-serif" font-size="30" font-weight="700" fill="#000000" letter-spacing="4">‡†‡Å</text>
+    <text x="145" y="90" font-family="Montserrat, Arial, sans-serif" font-size="11" font-weight="500" fill="#000000" letter-spacing="2">ZHAOQING CULTURE &amp; TOURISM</text>
+  </g>
+  <text x="250" y="175" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="11" fill="#666">Ñ}? · Monochrome Logo</text>
+</svg>
