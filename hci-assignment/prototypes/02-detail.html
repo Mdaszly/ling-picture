@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=375, initial-scale=1.0">
+  <title>校园失物招领 - 详情页</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 375px;
+      height: 812px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f6f8;
+      color: #333;
+      overflow: hidden;
+    }
+    .page {
+      width: 375px;
+      height: 812px;
+      display: flex;
+      flex-direction: column;
+      background: #f5f6f8;
+    }
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 88px;
+      padding-top: 44px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      position: relative;
+    }
+    .nav-back {
+      position: absolute;
+      left: 16px;
+      top: 52px;
+      font-size: 18px;
+      color: #333;
+    }
+    .nav-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: #333;
+    }
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding-bottom: 80px;
+    }
+    .image-section {
+      background: #fff;
+      padding: 16px;
+      text-align: center;
+    }
+    .item-image {
+      width: 280px;
+      height: 200px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e8f8ef 0%, #d4f0e0 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+    .info-card {
+      background: #fff;
+      margin: 12px 16px;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .item-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 12px;
+    }
+    .item-tag {
+      display: inline-block;
+      font-size: 12px;
+      color: #07c160;
+      background: #e8f8ef;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f5;
+    }
+    .info-row:last-child {
+      border-bottom: none;
+    }
+    .info-label {
+      width: 80px;
+      font-size: 14px;
+      color: #999;
+      flex-shrink: 0;
+    }
+    .info-value {
+      flex: 1;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+    .contact-card {
+      background: #fff;
+      margin: 0 16px 12px;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .contact-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #333;
+    }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .contact-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #07c160;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .contact-info {
+      flex: 1;
+    }
+    .contact-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+    }
+    .contact-phone {
+      font-size: 13px;
+      color: #666;
+      margin-top: 2px;
+    }
+    .tips-card {
+      background: #fffbe6;
+      margin: 0 16px;
+      border-radius: 8px;
+      padding: 12px 16px;
+      border: 1px solid #ffe58f;
+    }
+    .tips-text {
+      font-size: 12px;
+      color: #ad8b00;
+      line-height: 1.6;
+    }
+    .bottom-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 375px;
+      height: 72px;
+      background: #fff;
+      border-top: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      gap: 12px;
+    }
+    .btn-secondary {
+      flex: 1;
+      height: 44px;
+      border: 1px solid #07c160;
+      border-radius: 22px;
+      background: #fff;
+      color: #07c160;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-primary {
+      flex: 2;
+      height: 44px;
+      border: none;
+      border-radius: 22px;
+      background: #07c160;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="nav-bar">
+      <span class="nav-back">‹</span>
+      <span class="nav-title">失物详情</span>
+    </div>
+
+    <div class="content">
+      <div class="image-section">
+        <div class="item-image">🪪</div>
+      </div>
+
+      <div class="info-card">
+        <div class="item-name">学生证一张</div>
+        <span class="item-tag">证件</span>
+
+        <div class="info-row">
+          <span class="info-label">拾取时间</span>
+          <span class="info-value">2026年6月28日 14:30</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">拾取地点</span>
+          <span class="info-value">图书馆三楼阅览室靠窗座位</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">物品描述</span>
+          <span class="info-value">蓝色封皮学生证，姓名栏可见"张*"，学号尾号 0826，内有校园卡。</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">发布时间</span>
+          <span class="info-value">2026年6月28日 15:00</span>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-title">拾获者联系方式</div>
+        <div class="contact-row">
+          <div class="contact-avatar">李</div>
+          <div class="contact-info">
+            <div class="contact-name">李同学</div>
+            <div class="contact-phone">📱 138****5621</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tips-card">
+        <div class="tips-text">💡 认领提示：请联系拾获者核实物品特征，确认无误后完成认领。请诚信认领，冒领将承担相应责任。</div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div class="btn-secondary">联系拾获者</div>
+      <div class="btn-primary">申请认领</div>
+    </div>
+  </div>
+</body>
+</html>
