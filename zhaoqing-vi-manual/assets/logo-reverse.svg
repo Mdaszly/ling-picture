@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" width="500" height="280">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A5C58"/>
+      <stop offset="100%" stop-color="#2A7F7A"/>
+    </linearGradient>
+  </defs>
+  <!-- ñrÌo -->
+  <rect width="500" height="280" rx="8" fill="url(#bgGrad)"/>
+  <!-- Í} Logo -->
+  <g transform="translate(40, 70)">
+    <ellipse cx="70" cy="70" rx="60" ry="44" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    <ellipse cx="70" cy="70" rx="50" ry="34" fill="none" stroke="#C9A962" stroke-width="1"/>
+    <path d="M32 95 L44 52 L56 72 L68 38 L80 58 L92 42 L104 62 L108 95 Z" fill="#FFFFFF"/>
+    <path d="M22 108 Q42 100 62 108 T102 108" fill="none" stroke="#C9A962" stroke-width="2" stroke-linecap="round"/>
+    <path d="M18 118 Q38 110 58 118 T98 118" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+    <text x="145" y="62" font-family="'Noto Sans SC', sans-serif" font-size="30" font-weight="700" fill="#FFFFFF" letter-spacing="4">‡†‡Å</text>
+    <text x="145" y="90" font-family="Montserrat, Arial, sans-serif" font-size="11" font-weight="500" fill="#C9A962" letter-spacing="2">ZHAOQING CULTURE &amp; TOURISM</text>
+    <line x1="145" y1="70" x2="420" y2="70" stroke="#C9A962" stroke-width="1.5"/>
+  </g>
+  <text x="250" y="30" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#FFFFFF" opacity="0.8">Í}? · Reverse Logo</text>
+  <text x="250" y="260" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#FFFFFF" opacity="0.5">(ŽñrÌoqÏà I:o</text>
+</svg>

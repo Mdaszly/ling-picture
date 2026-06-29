@@ -1,0 +1,998 @@
+/* 肇庆文旅 VI 手册 · 打印样式 */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --ink-black: #1A1A1A;
+  --lake-teal: #2A7F7A;
+  --inkstone-gold: #C9A962;
+  --lingnan-white: #F7F5F0;
+  --text-secondary: #666666;
+  --border-light: #E8E4DC;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  color: var(--ink-black);
+  background: #ccc;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* A4 页面 */
+.page {
+  width: 210mm;
+  height: 297mm;
+  margin: 10mm auto;
+  background: var(--lingnan-white);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+}
+
+.page:last-child {
+  page-break-after: auto;
+  break-after: auto;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: none;
+  }
+  .page {
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+    break-after: page;
+  }
+  .page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
+
+@media screen {
+  .page {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  }
+}
+
+/* ===== 通用组件 ===== */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12mm 20mm 0;
+  height: 22mm;
+}
+
+.page-header .brand-mini {
+  height: 10mm;
+}
+
+.page-header .page-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9pt;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.page-title-bar {
+  margin: 0 20mm;
+  padding-bottom: 4mm;
+  border-bottom: 2px solid var(--lake-teal);
+  display: flex;
+  align-items: baseline;
+  gap: 4mm;
+}
+
+.page-title-bar h2 {
+  font-size: 18pt;
+  font-weight: 700;
+  color: var(--ink-black);
+  letter-spacing: 2px;
+}
+
+.page-title-bar .en {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9pt;
+  color: var(--lake-teal);
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+.page-content {
+  padding: 8mm 20mm 15mm;
+}
+
+.gold-accent {
+  color: var(--inkstone-gold);
+}
+
+.teal-accent {
+  color: var(--lake-teal);
+}
+
+/* ===== 第1页：封面 ===== */
+.cover-page {
+  background: var(--lingnan-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.cover-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.cover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 55%;
+  background: linear-gradient(180deg, rgba(26,26,26,0.1) 0%, rgba(42,127,122,0.25) 60%, var(--lingnan-white) 100%);
+}
+
+.cover-top-bar {
+  position: relative;
+  z-index: 2;
+  padding: 15mm 20mm 0;
+}
+
+.cover-top-bar .university {
+  font-size: 10pt;
+  color: var(--text-secondary);
+  letter-spacing: 1px;
+}
+
+.cover-top-bar .course {
+  font-size: 9pt;
+  color: var(--lake-teal);
+  margin-top: 2mm;
+}
+
+.cover-main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 20mm 30mm;
+  margin-top: auto;
+}
+
+.cover-logo {
+  width: 90mm;
+  margin-bottom: 8mm;
+}
+
+.cover-title {
+  font-size: 32pt;
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: var(--ink-black);
+  line-height: 1.3;
+}
+
+.cover-subtitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11pt;
+  color: var(--lake-teal);
+  letter-spacing: 3px;
+  margin-top: 4mm;
+  font-weight: 500;
+}
+
+.cover-divider {
+  width: 40mm;
+  height: 2px;
+  background: var(--inkstone-gold);
+  margin: 6mm 0;
+}
+
+.cover-meta {
+  font-size: 9pt;
+  color: var(--text-secondary);
+  line-height: 2;
+}
+
+.cover-meta strong {
+  color: var(--ink-black);
+  font-weight: 600;
+}
+
+.cover-bottom {
+  position: relative;
+  z-index: 2;
+  padding: 0 20mm 15mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.cover-year {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 48pt;
+  font-weight: 700;
+  color: var(--lake-teal);
+  opacity: 0.15;
+  line-height: 1;
+}
+
+.cover-tagline {
+  font-size: 9pt;
+  color: var(--text-secondary);
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* ===== 第2页：目录 ===== */
+.toc-list {
+  list-style: none;
+  margin-top: 10mm;
+}
+
+.toc-list li {
+  display: flex;
+  align-items: baseline;
+  padding: 4.5mm 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.toc-list li:last-child {
+  border-bottom: none;
+}
+
+.toc-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 20pt;
+  font-weight: 700;
+  color: var(--lake-teal);
+  width: 15mm;
+  opacity: 0.6;
+}
+
+.toc-text {
+  flex: 1;
+}
+
+.toc-text .cn {
+  font-size: 12pt;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.toc-text .en {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8pt;
+  color: var(--text-secondary);
+  margin-top: 1mm;
+  letter-spacing: 0.5px;
+}
+
+.toc-dots {
+  flex: 0 0 auto;
+  border-bottom: 1px dotted var(--border-light);
+  margin: 0 3mm;
+  min-width: 20mm;
+  align-self: flex-end;
+  margin-bottom: 2mm;
+}
+
+.toc-page {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11pt;
+  color: var(--inkstone-gold);
+  font-weight: 600;
+  min-width: 8mm;
+  text-align: right;
+}
+
+.toc-intro {
+  margin-top: 12mm;
+  padding: 6mm;
+  background: rgba(42,127,122,0.06);
+  border-left: 3px solid var(--lake-teal);
+  font-size: 9pt;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+/* ===== 第3页：Logo 设计释义 ===== */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+  margin-top: 4mm;
+}
+
+.concept-logo-display {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8mm;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 2mm;
+}
+
+.concept-logo-display img,
+.concept-logo-display svg {
+  width: 110mm;
+}
+
+.concept-block {
+  padding: 5mm;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 2mm;
+}
+
+.concept-block h3 {
+  font-size: 10pt;
+  color: var(--lake-teal);
+  margin-bottom: 3mm;
+  padding-bottom: 2mm;
+  border-bottom: 1px solid var(--border-light);
+  letter-spacing: 1px;
+}
+
+.concept-block p {
+  font-size: 8.5pt;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.concept-block .highlight {
+  color: var(--ink-black);
+  font-weight: 600;
+}
+
+.concept-summary {
+  grid-column: 1 / -1;
+  padding: 5mm 6mm;
+  background: var(--ink-black);
+  color: white;
+  border-radius: 2mm;
+  font-size: 9pt;
+  line-height: 1.9;
+}
+
+.concept-summary strong {
+  color: var(--inkstone-gold);
+}
+
+/* ===== 第4页：标准制图 ===== */
+.grid-section {
+  margin-bottom: 6mm;
+}
+
+.grid-section h3 {
+  font-size: 10pt;
+  color: var(--lake-teal);
+  margin-bottom: 3mm;
+  letter-spacing: 1px;
+}
+
+.grid-display {
+  display: flex;
+  justify-content: center;
+  padding: 4mm;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 2mm;
+}
+
+.grid-display img,
+.grid-display svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.grid-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+}
+
+.grid-rules {
+  margin-top: 4mm;
+  padding: 4mm 5mm;
+  background: rgba(201,169,98,0.08);
+  border: 1px solid rgba(201,169,98,0.3);
+  border-radius: 2mm;
+  font-size: 8pt;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.grid-rules li {
+  margin-left: 4mm;
+}
+
+/* ===== 第5页：标准色彩 ===== */
+.color-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5mm;
+  margin-top: 4mm;
+}
+
+.color-card {
+  border-radius: 2mm;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.color-swatch {
+  height: 35mm;
+  display: flex;
+  align-items: flex-end;
+  padding: 4mm;
+}
+
+.color-swatch .hex {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  color: white;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+.color-swatch.light-text .hex {
+  color: var(--ink-black);
+  text-shadow: none;
+}
+
+.color-info {
+  padding: 4mm 5mm;
+  background: white;
+}
+
+.color-info h3 {
+  font-size: 11pt;
+  font-weight: 700;
+  margin-bottom: 2mm;
+}
+
+.color-info .role {
+  font-size: 8pt;
+  color: var(--lake-teal);
+  margin-bottom: 3mm;
+}
+
+.color-values {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8pt;
+  line-height: 2;
+  color: var(--text-secondary);
+}
+
+.color-values span {
+  display: inline-block;
+  width: 14mm;
+  font-weight: 600;
+  color: var(--ink-black);
+}
+
+.color-palette-demo {
+  margin-top: 5mm;
+  padding: 5mm;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 2mm;
+}
+
+.color-palette-demo h3 {
+  font-size: 9pt;
+  color: var(--lake-teal);
+  margin-bottom: 3mm;
+}
+
+.palette-bar {
+  display: flex;
+  height: 12mm;
+  border-radius: 1mm;
+  overflow: hidden;
+}
+
+.palette-bar div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7pt;
+  color: white;
+  font-weight: 600;
+}
+
+.palette-bar div:last-child {
+  color: var(--ink-black);
+}
+
+/* ===== 第6页：标准字体 ===== */
+.font-showcase {
+  margin-top: 4mm;
+}
+
+.font-card {
+  margin-bottom: 5mm;
+  padding: 5mm 6mm;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 2mm;
+}
+
+.font-card h3 {
+  font-size: 9pt;
+  color: var(--lake-teal);
+  margin-bottom: 3mm;
+  letter-spacing: 1px;
+}
+
+.font-sample-cn {
+  font-size: 22pt;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 2mm;
+}
+
+.font-sample-cn-body {
+  font-size: 10pt;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.font-sample-en {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 2mm;
+}
+
+.font-sample-en-body {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 9pt;
+  font-weight: 400;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.font-hierarchy {
+  margin-top: 3mm;
+  padding: 4mm 5mm;
+  background: rgba(42,127,122,0.05);
+  border-radius: 2mm;
+}
+
+.font-hierarchy table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8pt;
+}
+
+.font-hierarchy th {
+  text-align: left;
+  padding: 2mm 3mm;
+  border-bottom: 2px solid var(--lake-teal);
+  color: var(--lake-teal);
+  font-weight: 600;
+}
+
+.font-hierarchy td {
+  padding: 2.5mm 3mm;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+
+.font-hierarchy td:first-child {
+  font-weight: 600;
+  color: var(--ink-black);
+}
+
+/* ===== 第7页：工牌应用 ===== */
+.id-card-section {
+  display: flex;
+  gap: 8mm;
+  margin-top: 6mm;
+  align-items: flex-start;
+}
+
+.id-card-mockup {
+  flex: 0 0 auto;
+}
+
+.id-card {
+  width: 86mm;
+  height: 54mm;
+  border-radius: 3mm;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  position: relative;
+}
+
+.id-card-front {
+  background: linear-gradient(135deg, var(--lake-teal) 0%, #1A5C58 100%);
+  padding: 4mm;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.id-card-front .id-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.id-card-front .id-logo {
+  height: 8mm;
+  filter: brightness(0) invert(1);
+}
+
+.id-card-front .id-logo-text {
+  font-size: 6pt;
+  color: white;
+  opacity: 0.8;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.id-card-front .id-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 4mm;
+  margin-top: 2mm;
+}
+
+.id-photo {
+  width: 18mm;
+  height: 24mm;
+  background: rgba(255,255,255,0.2);
+  border-radius: 1.5mm;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7pt;
+  color: rgba(255,255,255,0.5);
+}
+
+.id-info {
+  color: white;
+}
+
+.id-info .name {
+  font-size: 11pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.id-info .role {
+  font-size: 7pt;
+  opacity: 0.8;
+  margin-top: 1mm;
+}
+
+.id-info .dept {
+  font-size: 6.5pt;
+  opacity: 0.6;
+  margin-top: 2mm;
+  line-height: 1.6;
+}
+
+.id-card-front .id-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.id-card-front .id-number {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 6pt;
+  color: var(--inkstone-gold);
+  letter-spacing: 1px;
+}
+
+.id-card-front .id-valid {
+  font-size: 5.5pt;
+  color: rgba(255,255,255,0.5);
+}
+
+.id-specs {
+  flex: 1;
+  font-size: 8.5pt;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.id-specs h3 {
+  font-size: 10pt;
+  color: var(--lake-teal);
+  margin-bottom: 3mm;
+}
+
+.id-specs ul {
+  margin-left: 4mm;
+  margin-top: 2mm;
+}
+
+.id-specs li {
+  margin-bottom: 1.5mm;
+}
+
+.id-dimension {
+  margin-top: 5mm;
+  padding: 3mm 4mm;
+  background: white;
+  border: 1px dashed var(--inkstone-gold);
+  border-radius: 2mm;
+  font-size: 8pt;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ===== 第8页：公交站牌 ===== */
+.bus-stop-section {
+  margin-top: 4mm;
+}
+
+.bus-stop-mockup {
+  width: 100%;
+  border-radius: 2mm;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+  border: 1px solid var(--border-light);
+}
+
+.bus-stop-top {
+  background: var(--lake-teal);
+  padding: 4mm 6mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bus-stop-top .bs-logo svg {
+  height: 10mm;
+  filter: brightness(0) invert(1);
+}
+
+.bus-stop-top .bs-station {
+  text-align: right;
+  color: white;
+}
+
+.bus-stop-top .bs-station .name {
+  font-size: 14pt;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.bus-stop-top .bs-station .en {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7pt;
+  opacity: 0.7;
+  letter-spacing: 1px;
+}
+
+.bus-stop-body {
+  background: white;
+  padding: 5mm 6mm;
+}
+
+.bus-route {
+  display: flex;
+  align-items: center;
+  padding: 3mm 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.bus-route:last-child {
+  border-bottom: none;
+}
+
+.route-num {
+  width: 10mm;
+  height: 10mm;
+  background: var(--inkstone-gold);
+  color: white;
+  border-radius: 1.5mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11pt;
+  font-weight: 700;
+  margin-right: 4mm;
+  flex-shrink: 0;
+}
+
+.route-num.teal {
+  background: var(--lake-teal);
+}
+
+.route-info {
+  flex: 1;
+}
+
+.route-info .dest {
+  font-size: 10pt;
+  font-weight: 600;
+}
+
+.route-info .via {
+  font-size: 7.5pt;
+  color: var(--text-secondary);
+  margin-top: 0.5mm;
+}
+
+.route-time {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 8pt;
+  color: var(--lake-teal);
+  font-weight: 600;
+  text-align: right;
+}
+
+.bus-stop-bottom {
+  background: var(--ink-black);
+  padding: 3mm 6mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bus-stop-bottom .hotline {
+  font-size: 7pt;
+  color: rgba(255,255,255,0.6);
+}
+
+.bus-stop-bottom .hotline strong {
+  color: var(--inkstone-gold);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.bus-stop-bottom .qr-placeholder {
+  width: 12mm;
+  height: 12mm;
+  background: white;
+  border-radius: 1mm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5pt;
+  color: var(--text-secondary);
+}
+
+.bus-specs {
+  margin-top: 5mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+
+.bus-spec-block {
+  padding: 4mm;
+  background: white;
+  border: 1px solid var(--border-light);
+  border-radius: 2mm;
+  font-size: 8pt;
+  line-height: 1.85;
+  color: var(--text-secondary);
+}
+
+.bus-spec-block h4 {
+  font-size: 9pt;
+  color: var(--lake-teal);
+  margin-bottom: 2mm;
+}
+
+/* ===== 第9页：封底 / 整体规范 ===== */
+.back-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.back-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20mm;
+  text-align: center;
+}
+
+.back-hero .back-logo svg {
+  width: 80mm;
+  margin-bottom: 10mm;
+}
+
+.back-hero h2 {
+  font-size: 16pt;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-bottom: 4mm;
+}
+
+.back-hero p {
+  font-size: 9pt;
+  color: var(--text-secondary);
+  line-height: 2;
+  max-width: 130mm;
+}
+
+.back-rules {
+  padding: 8mm 20mm;
+  background: var(--ink-black);
+  color: white;
+}
+
+.back-rules h3 {
+  font-size: 10pt;
+  color: var(--inkstone-gold);
+  margin-bottom: 4mm;
+  letter-spacing: 2px;
+}
+
+.rules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm;
+}
+
+.rule-item {
+  font-size: 8pt;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.7);
+}
+
+.rule-item strong {
+  color: white;
+  display: block;
+  margin-bottom: 1mm;
+  font-size: 8.5pt;
+}
+
+.back-footer {
+  padding: 6mm 20mm;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--border-light);
+}
+
+.back-footer .copyright {
+  font-size: 7.5pt;
+  color: var(--text-secondary);
+}
+
+.back-footer .version {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 7.5pt;
+  color: var(--lake-teal);
+}

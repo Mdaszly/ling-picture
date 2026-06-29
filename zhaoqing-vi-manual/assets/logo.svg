@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="320" height="120">
+  <defs>
+    <linearGradient id="mountainGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2A7F7A"/>
+      <stop offset="100%" stop-color="#1A5C58"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2A7F7A"/>
+      <stop offset="50%" stop-color="#C9A962"/>
+      <stop offset="100%" stop-color="#2A7F7A"/>
+    </linearGradient>
+  </defs>
+  <!-- ï-nÓ -->
+  <ellipse cx="60" cy="60" rx="52" ry="38" fill="none" stroke="#1A1A1A" stroke-width="2.5"/>
+  <ellipse cx="60" cy="60" rx="44" ry="30" fill="none" stroke="#C9A962" stroke-width="1"/>
+  <!-- ©qðjq -->
+  <path d="M28 72 L38 42 L48 58 L58 32 L68 52 L78 38 L88 55 L92 72 Z" fill="url(#mountainGrad)"/>
+  <!-- _â¹ -->
+  <path d="M20 82 Q35 76 50 82 T80 82 T110 82" fill="none" stroke="url(#waveGrad)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M18 90 Q33 84 48 90 T78 90 T108 90" fill="none" stroke="#2A7F7A" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <!-- -‡ÆW -->
+  <text x="125" y="52" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="28" font-weight="700" fill="#1A1A1A" letter-spacing="4">‡†‡Å</text>
+  <!-- ñ‡ÆW -->
+  <text x="125" y="78" font-family="Montserrat, Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="#2A7F7A" letter-spacing="2.5">ZHAOQING CULTURE &amp; TOURISM</text>
+  <!-- ÑrÅp¿ -->
+  <line x1="125" y1="58" x2="310" y2="58" stroke="#C9A962" stroke-width="1.5"/>
+</svg>
